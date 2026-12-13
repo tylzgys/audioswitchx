@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AudioSwitchX Privacy Policy: runs locally, zero networking, no telemetry, no audio or personal data collected.">
+<title>Privacy Policy · AudioSwitchX</title>
+<style>
+  :root{
+    --bg:#0e1420; --panel:#172031; --panel-2:#1e2a3f; --text:#e6edf6;
+    --muted:#93a4bb; --line:#2a3850; --accent:#3d8bff; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,20,32,.92);backdrop-filter:blur(8px)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  nav.links a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  nav.links a:hover{color:var(--text)}
+  section.content{padding:40px 0}
+  h1{font-size:28px;margin-bottom:8px}
+  .updated{color:var(--muted);font-size:13px;margin-bottom:28px}
+  h2{font-size:18px;margin:26px 0 10px}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--text)}
+  p,li{color:var(--muted);font-size:14px}
+  ul{margin-left:20px}
+  li{margin:6px 0}
+  a{color:var(--accent);text-decoration:none}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--muted);vertical-align:top}
+  th{color:var(--text)}
+  code{background:var(--panel-2);padding:1px 5px;border-radius:4px;font-size:12px}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span><span>AudioSwitchX</span></div>
+    <nav class="links">
+      <a href="../privacy.html">中文</a>
+    </nav>
+  </div>
+</header>
+
+<section class="content wrap">
+  <h1>Privacy Policy</h1>
+  <p class="updated">Effective date: December 13, 2026</p>
+
+  <p>AudioSwitchX is a Windows desktop tool that runs entirely on your own machine: it lives in the system tray and, with one click, changes the Windows default playback / recording device to another one. AudioSwitchX <strong>does not connect to the internet and does not collect or upload any data.</strong></p>
+
+  <h2>1. We collect nothing</h2>
+  <p>There is no networking code in this application. It does not connect to the internet, has no telemetry, no usage statistics, no user accounts, no automatic updates, and no online activation. It embeds no analytics, advertising, or crash-reporting SDK. <strong>Nothing about you is ever sent anywhere</strong> — not because we promise not to send it, but because the code that would send it does not exist.</p>
+  <p>The tray menu's "Check for updates…" item performs no network activity either: the application has no online update channel, so clicking it simply shows a message telling you to get new versions from the Microsoft Store. It makes no network request.</p>
+
+  <h2>2. Audio devices: it switches the default device — it does not capture or record audio</h2>
+  <p>This application deals with <strong>audio devices</strong>, not <strong>audio content</strong>. It does two things:</p>
+  <ul>
+    <li>It <strong>enumerates</strong> the playback / recording endpoints on your machine (device name, connection state, and so on) and lists them in its device panel.</li>
+    <li>After you pick a device, it <strong>changes the current Windows default endpoint to it</strong> — setting all three audio roles at once (Console, Multimedia, Communications), so every app follows.</li>
+  </ul>
+  <p><strong>The application opens no audio stream: it never listens to, records, buffers, or transmits any sound.</strong> It has no "record" or "export audio" feature, and no audio file is ever written to disk.</p>
+
+  <h3>About the microphone</h3>
+  <p>This application <strong>captures no audio at all</strong>, and therefore <strong>does not declare the microphone device capability</strong> (there is no <code>microphone</code> entry in the package manifest). It can switch the <strong>default recording device</strong> — that is, "set the system's default input endpoint to a given microphone" — which changes one system setting; it is <strong>not</strong> reading or recording the sound coming from the microphone. The difference is like "switch the default printer" versus "print a document": this application only ever does the former.</p>
+
+  <h3>About volume</h3>
+  <p>Volume is a system setting, and the application reads or writes it in <strong>exactly one situation</strong>: when <strong>you</strong> turn on "Remember per-device volume".</p>
+  <ul>
+    <li>While that option is on, the application reads the current default device's volume and stores it <strong>before</strong> switching; <strong>after</strong> switching, if the target device has a stored volume, it writes that value back.</li>
+    <li>For a device that has never been stored, the application <strong>does nothing</strong> and leaves its volume as it was (it does not overwrite a value you had set by hand).</li>
+    <li>With the option off, the application <strong>never touches volume</strong>.</li>
+    <li><strong>The application never changes the mute state</strong>, and has no mute feature — it does not touch the endpoint mute bit, nor any per-application volume.</li>
+  </ul>
+
+  <h2>3. Diagnostic data: local only, and only when you ask for it</h2>
+  <p>The application keeps a <strong>512-line ring buffer of its own recent log lines</strong> in memory at all times (to reconstruct what happened on a crash — it records only the application's own state, never any content from your files). During normal operation it <strong>writes no files at all</strong>. It touches the disk in only two situations:</p>
+  <ol style="margin-left:20px">
+    <li><strong>When the application crashes</strong>: it writes a crash report (plain text) and a minidump file, so the problem can be diagnosed afterwards.</li>
+    <li><strong>When you deliberately click "Export Diagnostic Information" in the tray menu</strong>: it writes a text report and copies the most recent crash dump alongside it.</li>
+  </ol>
+  <p>Both land in the local <code>%LOCALAPPDATA%\AudioSwitchX\</code> folder (crash reports under <code>crash\</code>, the export under <code>diag\</code>) and <strong>neither is ever uploaded anywhere</strong>. The exported text report says so on its own header line ("this file was generated locally by the user and contains nothing uploaded over the network").</p>
+  <p>The report contains environment information (Windows version, logical CPU cores, memory, screen DPI, and the application's own full path and command line, which may contain your Windows user name), a snapshot of its settings, and the most recent log lines produced by the application itself. The settings snapshot is redacted: any string value containing a path is reported as a length only; multi-string / binary values are reported as a count / byte count only; the auto-start entry is reported only as "present or not" plus its length, and the full startup command line is never printed.</p>
+
+  <h2>4. What the application writes on your PC</h2>
+  <table>
+    <tr><th>Location</th><th>Content</th><th>When it is written</th></tr>
+    <tr><td><code>HKCU\Software\AudioSwitchX</code></td><td>Your settings (theme, panel opacity, panel position, interface language, global hotkeys, cycle order, Bluetooth auto-switch toggles, volume-memory toggle, and so on)</td><td>Whenever you change a setting</td></tr>
+    <tr><td><code>HKCU\Software\AudioSwitchX\Volumes</code></td><td>The remembered volume of each device, keyed by endpoint id (one value per device)</td><td><strong>Only when "Remember per-device volume" is on and a switch happens</strong></td></tr>
+    <tr><td><code>HKCU\...\Run\AudioSwitchX</code></td><td>The auto-start entry</td><td><strong>Only when you deliberately turn auto-start on</strong></td></tr>
+    <tr><td><code>%LOCALAPPDATA%\AudioSwitchX\</code></td><td>Crash reports and minidumps, and the diagnostic report you exported yourself</td><td>On a crash, or when you click export</td></tr>
+  </table>
+  <p><strong>The packaged build installed from the Microsoft Store</strong>: the settings in the first two rows go into the application's <strong>own app data area</strong> (Windows data virtualization for MSIX apps). Its writes are isolated and do not modify the shared registry on your system. On its first launch, the packaged build copies the settings you already have in the unpackaged build into its own sandbox, once — a copy only; from then on it uses the sandboxed copy. The packaged build's auto-start entry is not written by the application's own registry code (no <code>Run</code> entry appears for this app); see section 5.</p>
+  <p>The application <strong>does not write to any system directory</strong>, and it runs normally without administrator privileges (it declares a standard, non-elevated execution level).</p>
+
+  <h2>5. The application changes system audio settings</h2>
+  <p>Switching the default audio device is itself a change to a Windows system setting. Please be aware of the following:</p>
+  <ul>
+    <li><strong>The switch is the only system change, and you initiate it</strong>: it happens when you left-click the tray icon and pick a device, or cycle with a global hotkey you bound; if you turn on "Switch on Bluetooth connect / disconnect", plugging in or removing a Bluetooth headset also triggers it. Without an action from you, the application does not change the default device.</li>
+    <li>It changes it through Windows' own audio policy interface, and <strong>the change becomes the system's new default and remains in effect after the application exits</strong>. You can change it back to any device at any time, in Windows sound settings or from this application.</li>
+    <li>That interface is an internal, undocumented Windows interface. <strong>If it is not present on a given system, the application honestly reports "the current system version does not support switching the default audio device" rather than silently doing nothing.</strong> A failed switch is likewise reported explicitly.</li>
+    <li><strong>Volume</strong>: it is read or written only when "Remember per-device volume" is on, and only to "remember and restore each device's own volume". <strong>The application never changes the mute state.</strong></li>
+    <li><strong>Auto-start in the packaged build</strong> is managed by Windows under Settings &gt; Apps &gt; Startup, and the settings item can also toggle it — not by writing to the registry, but by calling the official Windows API for packaged apps (<code>StartupTask</code>), which asks Windows to change its own record. <strong>The application never writes that record itself</strong>, and never writes a <code>Run</code> entry. If that API is unavailable on a given machine, the item is greyed out and only indicates the state. The packaged build starts at logon by default: the package declares the startup item as enabled (<code>Enabled="true"</code>), and it is the <strong>system</strong> (not the app) that registers it as on at install / first launch; the app only reads that state back to display it. This is deliberate: the device panel can be hidden or minimized, and the tray icon is the persistent entry point, so a tray tool that did not start at logon would, to the user, amount to not being installed. The unpackaged (portable) build, by contrast, is <strong>off by default</strong> and writes the <code>Run</code> entry itself — it turns on only when you click it.</li>
+  </ul>
+
+  <h2>6. Children</h2>
+  <p>The application collects no personal information at all, and therefore no personal information from children. It does not target children with any data collection or advertising.</p>
+
+  <h2>7. Sharing with third parties</h2>
+  <p><strong>None.</strong> The application does not provide, sell, rent, or transfer any data to any third party. It has no third-party data recipient, because its data never leaves your computer.</p>
+
+  <h2>8. Changes to this policy</h2>
+  <p>If the application's privacy practices change, this policy will be updated and published together with the new version of the application. The effective date will be updated accordingly.</p>
+
+  <h2>9. Contact</h2>
+  <p>If you have questions about this policy, please contact: <a href="mailto:mikegale@foxmail.com">mikegale@foxmail.com</a></p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AudioSwitchX</span>
+    <span><a href="../privacy.html">中文</a> · <a href="mailto:mikegale@foxmail.com">mikegale@foxmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
