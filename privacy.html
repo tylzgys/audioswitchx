@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AudioSwitchX 隐私政策：本地运行、零联网、无遥测，不采集任何音频或个人数据。">
+<title>隐私政策 · AudioSwitchX</title>
+<style>
+  :root{
+    --bg:#0e1420; --panel:#172031; --panel-2:#1e2a3f; --text:#e6edf6;
+    --muted:#93a4bb; --line:#2a3850; --accent:#3d8bff; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,20,32,.92);backdrop-filter:blur(8px)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  nav.links a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  nav.links a:hover{color:var(--text)}
+  section.content{padding:40px 0}
+  h1{font-size:28px;margin-bottom:8px}
+  .updated{color:var(--muted);font-size:13px;margin-bottom:28px}
+  h2{font-size:18px;margin:26px 0 10px}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--text)}
+  p,li{color:var(--muted);font-size:14px}
+  ul{margin-left:20px}
+  li{margin:6px 0}
+  a{color:var(--accent);text-decoration:none}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--muted);vertical-align:top}
+  th{color:var(--text)}
+  code{background:var(--panel-2);padding:1px 5px;border-radius:4px;font-size:12px}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span><span>AudioSwitchX</span></div>
+    <nav class="links">
+      <a href="en/privacy.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<section class="content wrap">
+  <h1>隐私政策</h1>
+  <p class="updated">生效日期：2026 年 12 月 13 日</p>
+
+  <p>AudioSwitchX（下称"本程序"）是一个完全在本机运行的 Windows 桌面工具：它常驻系统托盘，用一次点击把你当前使用的 Windows 默认播放 / 录音设备切换成另一台。本程序<strong>不联网、不收集、不上传任何数据</strong>。</p>
+
+  <h2>1. 我们不收集任何数据</h2>
+  <p>本程序内没有任何网络代码。它不联网、没有遥测、没有使用统计上报、没有用户账号、没有自动更新，也不做在线激活。它不接入任何分析、广告或崩溃上报 SDK。<strong>你的任何信息都不会被发送到任何地方</strong>——不是"我们承诺不发送"，而是程序里根本没有发送的代码。</p>
+  <p>托盘菜单里那一项【检查更新…】同样不联网：本程序没有在线更新通道，点它只会弹出一句话，告诉你请通过 Microsoft Store 获取新版本。它不发起任何网络请求。</p>
+
+  <h2>2. 音频设备：只切换"默认设备"，不采集、不录制</h2>
+  <p>本程序处理的是<strong>音频设备</strong>，不是<strong>音频内容</strong>。它做两件事：</p>
+  <ul>
+    <li><strong>枚举</strong>你机器上的播放 / 录音端点（设备名、连接状态等），列进那个一屏的设备面板。</li>
+    <li>在你选了一台设备之后，<strong>把 Windows 当前的默认端点改成它</strong>——一次改齐三个音频角色（系统提示音、多媒体、通信），所以所有应用会同步跟随。</li>
+  </ul>
+  <p><strong>本程序不打开任何音频流：不听、不录、不缓存、不传输任何声音。</strong>它没有"录制"或"导出音频"的功能，磁盘上不会出现任何音频文件。</p>
+
+  <h3>关于麦克风</h3>
+  <p>本程序<strong>没有采集任何音频</strong>，因此也<strong>不声明麦克风设备能力</strong>（清单里没有 <code>microphone</code>）。它可以切换<strong>默认录音设备</strong>——这是"把系统默认输入端点设为某只麦克风"，改的是一条系统设置，<strong>不是</strong>去读取或录制麦克风里的声音。二者的区别正如"把默认打印机换一台"与"打印一份文件"：本程序只做前者。</p>
+
+  <h3>关于音量</h3>
+  <p>音量是系统的一项设置，本程序<strong>只在一种情况下</strong>会读它、写它：当<strong>你</strong>打开了【记住每个设备的音量】时。</p>
+  <ul>
+    <li>开着的状态下，切到新设备<strong>之前</strong>，程序会读一次当前默认设备的音量并存下来；切换<strong>之后</strong>，如果目标设备以前存过音量，就把那次记录写回去。</li>
+    <li>一台从没存过音量的新设备，程序<strong>什么都不做</strong>，保持它本来的音量（不覆盖你之前手动调好的值）。</li>
+    <li>关闭这个选项后，程序<strong>绝不触碰音量</strong>。</li>
+    <li><strong>本程序从不修改静音状态</strong>，也没有任何静音功能——它不碰端点静音位，也不碰任何逐应用的音量。</li>
+  </ul>
+
+  <h2>3. 诊断数据：仅存本机，且由你主动产生</h2>
+  <p>本程序在内存里始终保留一份<strong>最近 512 条自身日志</strong>的环形缓冲（用于崩溃时回溯发生了什么——它只记程序自己的状态，不涉及你的任何文件内容）。正常运行<strong>不写任何文件</strong>。它只在两种时刻写盘：</p>
+  <ol style="margin-left:20px">
+    <li><strong>程序崩溃时</strong>：自动写一份崩溃报告（纯文本）和一份迷你转储文件，便于事后定位问题。</li>
+    <li><strong>你主动点击托盘菜单的【导出诊断信息】时</strong>：写一份文本报告，并把最近一次崩溃转储一并复制到同一目录。</li>
+  </ol>
+  <p>两者都落在本机 <code>%LOCALAPPDATA%\AudioSwitchX\</code> 目录下（崩溃报告在 <code>crash\</code>，主动导出在 <code>diag\</code>），<strong>都不会上传到任何地方</strong>。导出的文本报告在开头就写明"本文件由用户本机生成，不含任何联网上传的内容"。</p>
+  <p>报告内容包括：环境信息（系统版本、CPU 逻辑核数、内存容量、屏幕 DPI，以及本程序自身的完整路径与命令行，其中可能含有你的 Windows 用户名）；设置快照与最近若干条程序自身日志。设置快照已做脱敏：含路径的字符串值只报告长度、不报告内容；多字符串 / 二进制值只报告条数 / 字节数；自启动项只报告"是否存在"与长度，不打印完整启动命令行。</p>
+
+  <h2>4. 本程序在你的电脑上写入了哪些位置</h2>
+  <table>
+    <tr><th>位置</th><th>内容</th><th>何时写入</th></tr>
+    <tr><td><code>HKCU\Software\AudioSwitchX</code></td><td>你的设置（外观主题、面板不透明度、面板位置、界面语言、全局热键、轮播顺序、蓝牙自动切换开关、记住音量开关等）</td><td>你每次改设置时</td></tr>
+    <tr><td><code>HKCU\Software\AudioSwitchX\Volumes</code></td><td>每个设备记住的音量（以端点标识为名，一个值对应一台设备）</td><td><strong>仅在你打开【记住每个设备的音量】并发生切换时</strong></td></tr>
+    <tr><td><code>HKCU\...\Run\AudioSwitchX</code></td><td>开机自启项</td><td><strong>仅在你主动打开"开机自启"时</strong></td></tr>
+    <tr><td><code>%LOCALAPPDATA%\AudioSwitchX\</code></td><td>崩溃报告与迷你转储、你主动导出的诊断报告</td><td>崩溃时，或你点击导出时</td></tr>
+  </table>
+  <p><strong>从微软应用商店安装的打包版</strong>：上表前两行的设置存进本程序<strong>自己的应用数据区</strong>（Windows 对 MSIX 应用的数据虚拟化），写入是隔离的，不会改动系统里那份公共注册表。第一次启动打包版时，程序会把你在免安装版里已有的设置一次性复制进自己的沙箱（只复制），此后一直用沙箱内那份。打包版的开机自启不由程序写注册表（<code>Run</code> 表里不会出现本程序），见下节。</p>
+  <p>本程序<strong>不写入任何系统目录</strong>，不需要管理员权限即可正常运行（它声明为普通用户权限启动）。</p>
+
+  <h2>5. 本程序会修改系统音频设置</h2>
+  <p>切换默认音频设备，本身就是在改 Windows 的一项系统设置，请你知悉：</p>
+  <ul>
+    <li><strong>切换是唯一的系统改动，且由你发起</strong>：你左键点托盘图标、在设备面板里点一台设备，或用你绑定的全局热键轮播时才会发生；如果你打开了【蓝牙耳机连接 / 断开时自动切换】，那么蓝牙耳机的接入 / 移出也会触发它。没有你的动作，本程序不会去改默认设备。</li>
+    <li>它改用的是 Windows 自身的音频策略接口，<strong>改完即成为系统的新默认设备，在本程序退出后依然有效</strong>。你随时可以在系统的声音设置里，或在本程序里，改回任何一台设备。</li>
+    <li>该接口是 Windows 未公开文档的内部接口。<strong>如果这台系统上没有它，本程序会如实弹出"当前系统版本不支持切换默认音频设备"，而不是悄悄什么都不做。</strong>切换失败时同样会明确告知。</li>
+    <li><strong>音量</strong>：只在【记住每个设备的音量】开启时才会被读写。<strong>本程序从不修改静音状态。</strong></li>
+    <li><strong>打包版的开机自启</strong>：由 Windows 的"设置 → 应用 → 启动"统一管理，设置窗里那一项同样可以开关——它调用 Windows 给打包应用提供的正式接口（<code>StartupTask</code>），等于请系统改它自己那条记录。<strong>程序绝不会自己手写那条记录</strong>，也从不写 <code>Run</code> 表。打包版装完默认就是"开"：安装包声明了该启动项为已启用（<code>Enabled="true"</code>），由<strong>系统</strong>在安装 / 首次启动时登记为"开"，程序只是把那份状态读出来显示。之所以默认开，是因为设备面板可被隐藏或最小化，托盘图标是常驻入口——一个不自启的托盘工具，对用户等于没装。不要的话，在设置窗或系统启动设置里关掉即可。免安装版则相反，<strong>默认关闭</strong>。</li>
+  </ul>
+
+  <h2>6. 儿童</h2>
+  <p>本程序不收集任何个人信息，因此也不会有儿童的个人信息被收集。本程序不面向儿童做任何针对性的数据收集或广告投放。</p>
+
+  <h2>7. 第三方共享</h2>
+  <p><strong>没有。</strong>本程序不向任何第三方提供、出售、出租或转让任何数据。它没有任何第三方数据接收方，因为它的数据从不离开你的电脑。</p>
+
+  <h2>8. 本政策的变更</h2>
+  <p>如果本程序的隐私实践发生变化，本政策会随之更新，并在新的程序版本发布时一并公布。生效日期会同步更新。</p>
+
+  <h2>9. 联系方式</h2>
+  <p>如对本政策有疑问，请联系：<a href="mailto:mikegale@foxmail.com">mikegale@foxmail.com</a></p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AudioSwitchX</span>
+    <span><a href="en/privacy.html">English</a> · <a href="mailto:mikegale@foxmail.com">mikegale@foxmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
